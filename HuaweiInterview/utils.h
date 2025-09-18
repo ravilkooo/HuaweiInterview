@@ -18,15 +18,20 @@ public:
         normalize();
     }
 
+    int my_gcd(int a, int b) {
+        return 0;
+    }
+
     void normalize() {
         int g = std::gcd(numerator, denominator);
         numerator /= g;
         denominator /= g;
     }
 
+
     Rational operator+(const Rational& other) const {
-        int num = numerator * other.denominator + other.numerator * denominator;
-        unsigned int den = denominator * other.denominator;
+        unsigned int den = std::lcm(denominator, other.denominator);
+        int num = numerator * (den / denominator) + other.numerator * (den / other.denominator);
         return Rational(num, den);
     }
 

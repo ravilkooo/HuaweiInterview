@@ -45,6 +45,25 @@ void mul(const double* A, const double* b, double* x, int n)
     }
 }
 
+void mul_col_maj(const double* A, const double* b, double* x, int n)
+{
+    // a11 a21 ... a12 a22 ..
+    for (int i = 0; i < n; ++i)
+        x[i] = 0;
+
+
+    for (int i = 0; i < n; ++i)
+    {
+        const double* col = A + i * n;
+        for (int j = 0; j < n; ++j)
+        {
+            x[j] += b[i] * col[j];
+        }
+    }
+}
+
+
+
 void forward_substitution(const double* L, const double* b, double* x, int n)
 {
     for (int i = 0; i < n; ++i)
@@ -56,5 +75,21 @@ void forward_substitution(const double* L, const double* b, double* x, int n)
             sum += row[j] * x[j];
         }
         x[i] = (b[i] - sum) / row[i];
+    }
+}
+
+void forward_substitution_col_maj(const double* L, const double* b, double* x, int n)
+{
+    for (int i = 0; i < n; ++i)
+        x[i] = 0;
+
+    for (int i = 0; i < n; ++i)
+    {
+        const double* col = L + i * n;
+        x[i] = (b[i] - x[i]) / col[i];
+        for (int j = i + 1; j < n; ++j)
+        {
+            x[j] += x[i] * col[j];
+        }
     }
 }

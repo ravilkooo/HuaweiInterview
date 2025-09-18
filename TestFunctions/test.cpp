@@ -201,6 +201,7 @@ namespace MatrixOnVector {
 
 
 namespace LMatrixEq {
+
     TEST(LSolveTest, IdentityMatrix) {
         int n = 3;
         double L[] = {
@@ -262,6 +263,72 @@ namespace LMatrixEq {
         double expected[] = { 3, 2 };
         double x[2] = { 0 };
         forward_substitution(L, b, x, n);
+        EXPECT_TRUE(vectors_equal(x, expected, n));
+    }
+}
+
+namespace LMatrixEq_colmaj {
+    TEST(LSolveTest_colmaj, IdentityMatrix) {
+        int n = 3;
+        double L[] = {
+            1, 0, 0,
+            0, 1, 0,
+            0, 0, 1
+        };
+        double b[] = { 1, 2, 3 };
+        double x[3] = { 0 };
+        forward_substitution_col_maj(L, b, x, n);
+        EXPECT_TRUE(vectors_equal(x, b, n));
+    }
+
+    TEST(LSolveTest_colmaj, SimpleLowerTriangular) {
+        int n = 3;
+        double L[] = {
+            1, 2, 4,
+            0, 3, 5,
+            0, 0, 6
+        };
+        double b[] = { 1, 8, 32 };
+        double expected[] = { 1, 2, 3 };
+        double x[3] = { 0 };
+        forward_substitution_col_maj(L, b, x, n);
+        EXPECT_TRUE(vectors_equal(x, expected, n));
+    }
+
+    TEST(LSolveTest_colmaj, ZeroVectorB) {
+        int n = 4;
+        double L[] = {
+            1, 0, 0, 0,
+            2, 2, 0, 0,
+            3, 4, 3, 0,
+            5, 6, 7, 4
+        };
+        double b[] = { 0, 0, 0, 0 };
+        double expected[] = { 0, 0, 0, 0 };
+        double x[4] = { 0 };
+        forward_substitution_col_maj(L, b, x, n);
+        EXPECT_TRUE(vectors_equal(x, expected, n));
+    }
+
+    TEST(LSolveTest_colmaj, SingleElement) {
+        int n = 1;
+        double L[] = { 2 };
+        double b[] = { 4 };
+        double x[1] = { 0 };
+        forward_substitution_col_maj(L, b, x, n);
+        EXPECT_DOUBLE_EQ(x[0], 2.0);
+    }
+
+    TEST(LSolveTest_colmaj, NegativeElements) {
+        int n = 2;
+        double L[] = {
+            3, -1,
+            0, 2
+        };
+        double b[] = { 9, 1 };
+        double expected[] = { 3, 2 };
+        double x[2] = { 0 };
+        forward_substitution_col_maj(L, b, x, n);
         EXPECT_TRUE(vectors_equal(x, expected, n));
     }
 }
